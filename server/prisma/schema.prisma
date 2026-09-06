@@ -1,0 +1,46 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  interests String   @default("{}") // Stored as JSON string for SQLite
+  createdAt DateTime @default(now())
+}
+
+model College {
+  id        String   @id @default(cuid())
+  code      String   @unique
+  name      String
+  district  String
+  type      String   @default("Private") 
+  cutoffs   CommunityCutoff[]
+}
+
+model Branch {
+  id        String   @id @default(cuid())
+  code      String   @unique
+  name      String
+  cutoffs   CommunityCutoff[]
+}
+
+model CommunityCutoff {
+  id          String   @id @default(cuid())
+  collegeId   String
+  branchId    String
+  community   String   // OC, BC, BCM, MBC, SC, SCA, ST
+  cutoff      Float
+  rank        Int?
+  year        Int
+  
+  college     College  @relation(fields: [collegeId], references: [id])
+  branch      Branch   @relation(fields: [branchId], references: [id])
+
+  @@unique([collegeId, branchId, community, year])
+}
