@@ -6,6 +6,7 @@ const AuthContext = createContext();
 /**
  * Robust JWT parser with UTF-8 decoding fallback
  */
+// eslint-disable-next-line react-refresh/only-export-components
 export const parseJwt = (token) => {
     try {
         return jwtDecode(token);

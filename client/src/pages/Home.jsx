@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+﻿import React, { useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { ShieldCheck } from 'lucide-react';
@@ -6,11 +6,10 @@ import { ShieldCheck } from 'lucide-react';
 export default function Home() {
   const { user } = useAuth();
   const navigate = useNavigate();
-  const [loading, setLoading] = useState(false);
+  const loading = Boolean(user);
 
   useEffect(() => {
     if (user) {
-      setLoading(true);
       const timer = setTimeout(() => {
         const interests = localStorage.getItem('userInterests');
         navigate(interests ? '/dashboard' : '/quiz');
@@ -42,7 +41,7 @@ export default function Home() {
       <div className="bg-white dark:bg-slate-900 p-8 rounded-3xl shadow-xl w-full max-w-md border border-slate-100 dark:border-slate-800">
         <div className="bg-green-50 dark:bg-green-900/30 border border-green-100 dark:border-green-800 rounded-xl p-4 mb-8 flex items-center justify-center gap-2 text-green-700 dark:text-green-400 font-semibold text-sm">
           <ShieldCheck className="w-5 h-5" />
-          <span>No personal data stored. Safe & Private.</span>
+          <span>Your profile preferences are stored on this device.</span>
         </div>
 
         <Link

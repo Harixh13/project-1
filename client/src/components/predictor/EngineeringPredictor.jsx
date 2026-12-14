@@ -14,7 +14,7 @@ export default function EngineeringPredictor() {
   const [error, setError] = useState(null);
   const [branches, setBranches] = useState([]);
   const [govtOnly, setGovtOnly] = useState(false);
-  const [sortBy, setSortBy] = useState("cutoff");
+  const sortBy = "cutoff";
 
   const communities = ["OC", "BC", "BCM", "MBC", "SC", "SCA", "ST"];
 

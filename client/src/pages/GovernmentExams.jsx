@@ -9,7 +9,6 @@ import {
 import {
   governmentExams,
   previousCycles,
-  examCategories,
   tamilNaduBoards,
   centralBoards,
   qualificationFilters,

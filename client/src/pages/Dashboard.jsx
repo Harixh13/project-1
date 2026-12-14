@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import {
@@ -21,21 +21,11 @@ import logo from '../assets/logo.png';
 
 export default function Dashboard() {
   const { user } = useAuth();
-  const [interests, setInterests] = useState({});
+  const [interests] = useState(() => { try { return JSON.parse(localStorage.getItem('userInterests') || '{}') || {}; } catch { return {}; } });
   const [calendarOpen, setCalendarOpen] = useState(false);
   const [selectedCalendarTab, setSelectedCalendarTab] = useState("All");
   const [calendarSearch, setCalendarSearch] = useState("");
 
-  useEffect(() => {
-    const saved = localStorage.getItem('userInterests');
-    if (saved) {
-      try {
-        setInterests(JSON.parse(saved));
-      } catch (e) {
-        console.error(e);
-      }
-    }
-  }, []);
 
   const paths = [];
   if (interests.tnea) paths.push("Engineering");
@@ -46,7 +36,6 @@ export default function Dashboard() {
     ? `Based on your quiz: ${paths.join(" + ")} path`
     : "Explore your career options below";
 
-  const showEngineering = interests.tnea !== false || interests.skipped;
 
   // Complete, up-to-date 2026 Examination & Counselling Schedule
   const fullExamSchedule = [

@@ -6,20 +6,18 @@ import { BookOpen, Sun, Moon, LogOut, Menu, X } from 'lucide-react';
 export default function Header() {
   const { user, logout } = useAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isDark, setIsDark] = useState(false);
+  const [isDark, setIsDark] = useState(() => localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches));
   const location = useLocation();
   const navigate = useNavigate();
 
   useEffect(() => {
-    const isDarkMode = localStorage.getItem('theme') === 'dark' ||
-      (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    setIsDark(isDarkMode);
+    const isDarkMode = isDark;
     if (isDarkMode) {
       document.documentElement.classList.add('dark');
     } else {
       document.documentElement.classList.remove('dark');
     }
-  }, []);
+  }, [isDark]);
 
   const toggleTheme = () => {
     setIsDark(prev => {
@@ -59,6 +57,7 @@ export default function Header() {
                 <Link to="/dashboard" className={navClass('/dashboard')}>Dashboard</Link>
                 <Link to="/quiz" className={navClass('/quiz')}>Quiz</Link>
                 <Link to="/predictor" className={navClass('/predictor')}>Predictor</Link>
+                <Link to="/mentor" className={navClass('/mentor')}>AI Mentor</Link>
                 <Link to="/scholarships" className={navClass('/scholarships')}>Scholarships</Link>
                 <Link to="/government-exams" className={navClass('/government-exams')}>Govt Exams</Link>
               </nav>

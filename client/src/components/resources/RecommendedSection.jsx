@@ -1,8 +1,8 @@
 import React from 'react';
 import { ExternalLink, Star, ChevronRight } from 'lucide-react';
 
-function FeaturedCard({ resource, saved, onToggleSave }) {
-  const { id, name, description, examFocus, icon, url, official, access, topPickLabel, recommendation } = resource;
+function FeaturedCard({ resource }) {
+  const { name, description, examFocus, icon, url, official, access, topPickLabel, recommendation } = resource;
   const isHighlyRec = recommendation === 'Highly Recommended';
 
   return (

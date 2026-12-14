@@ -12,7 +12,6 @@ export default function ResourceCard({ resource, saved = false, onToggleSave, co
   const isHighlyRec  = recommendation === 'Highly Recommended';
   const isRecommended = recommendation === 'Recommended';
   const isWhatsApp   = section === 'whatsapp';
-  const isApp        = section === 'app';
 
   return (
     <div
