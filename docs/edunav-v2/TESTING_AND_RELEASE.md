@@ -1,0 +1,6 @@
+# Testing and release gates
+No build, tests, scans or deployment executed in Phase 2.
+Baseline: inspect lockfiles and Node compatibility; in isolated local clone run npm ci, npm run lint and npm run build in client; inspect server scripts and use disposable DB. Run dependency audit and secret scan without exposing credentials. Record failures before changes.
+Proposed tools: Vitest, Supertest, Playwright, Prisma integration tests; GitHub Actions only after approval and no deploy jobs.
+Required tests: community changes affect matching on verified fixtures; missing category abstains; NEET quota/round/year isolation; invalid rank/marks rejected; frozen-date regression using injected clock and IST boundaries; invalid/expired Google token rejected; cross-user writes denied; guest isolated; bookmarks/profile persistence; PDF export; all eight existing routes; mobile/keyboard accessibility; API failure handling; import duplicate and rollback tests.
+Release: staging only after separate approval; verify environment separation, backups, migration rollback, privacy notice, source verification and model evaluation. No unresolved P0; review P1 exceptions explicitly. Production merge/deployment requires owner approval. Check external hosting branch-preview settings before pushing implementation. No deployment configuration changed here.

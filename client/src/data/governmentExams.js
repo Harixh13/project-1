@@ -148,7 +148,7 @@ export const centralBoards = [
  * Accurately calculate status from structured dates relative to current date (Sep 2026).
  * Distinguishes urgent "Closing Soon" (<= 7 days left) with exact countdown.
  */
-export function computeExamStatus(exam, refDate = new Date('2026-09-05T12:00:00Z')) {
+export function computeExamStatus(exam, refDate = new Date()) {
   if (exam.isHistorical) {
     return {
       code: 'PREVIOUS_CYCLE',

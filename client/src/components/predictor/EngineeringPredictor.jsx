@@ -40,7 +40,8 @@ export default function EngineeringPredictor() {
 
     setTimeout(() => {
       try {
-        let matches = tneaCutoffs.filter(c => c.branch === branch);
+        let matches = tneaCutoffs.filter(c => c.branch === branch && c.community === community && c.verified === true);
+        if (!matches.length) { setPredictions([]); setError("No verified cutoff records for this branch and community. Consult official TNEA counselling data."); return; }
         matches = matches.filter(c => c.cutoff <= val + 5);
 
         let results = matches.map(c => {
@@ -118,7 +119,7 @@ export default function EngineeringPredictor() {
             Engineering Cutoff Predictor 3.0
           </h2>
           <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-            Calculate your aggregate and discover top engineering colleges based on official TNEA cutoffs.
+            Calculate your aggregate and discover top engineering colleges when verified category-specific TNEA records are available.
           </p>
         </div>
       </div>
