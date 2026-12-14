@@ -2,7 +2,7 @@
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { ChevronRight } from 'lucide-react';
-import axios from 'axios';
+
 
 const questions = [
   { id: "completed12th", text: "Have you completed your 12th?", options: ["Yes", "No"] },
@@ -32,13 +32,7 @@ export default function Quiz() {
 
   const finishQuiz = async (finalAnswers) => {
     localStorage.setItem('userInterests', JSON.stringify(finalAnswers));
-    if (user && user.email) {
-      try {
-        await axios.post('/api/user/interests', { email: user.email, interests: finalAnswers });
-      } catch (err) {
-        console.error('Failed to sync interests', err);
-      }
-    }
+    if (user?.email) localStorage.setItem(`interests_${user.email}`, JSON.stringify(finalAnswers));
     navigate('/dashboard');
   };
 

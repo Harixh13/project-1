@@ -9,6 +9,7 @@ import Scholarships from './pages/Scholarships';
 import Resources from './pages/Resources';
 import GovernmentExams from './pages/GovernmentExams';
 import SignIn from './pages/SignIn';
+import Mentor from './pages/Mentor';
 import Loader from './components/Loader';
 
 function App() {
@@ -29,6 +30,7 @@ function App() {
         <Route path="/scholarships" element={<Scholarships />} />
         <Route path="/resources" element={<Resources />} />
         <Route path="/government-exams" element={<GovernmentExams />} />
+        <Route path="/mentor" element={<Mentor />} />
         <Route path="/signin" element={<SignIn />} />
       </Routes>
     </div>

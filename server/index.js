@@ -56,22 +56,8 @@ app.post('/api/auth/login', async (req, res) => {
 });
 
 // Update Interests
-app.post('/api/user/interests', async (req, res) => {
-    try {
-        const { email, interests } = req.body;
-        if (!email) return res.status(400).json({ error: "Email required" });
-
-        const updated = await prisma.user.update({
-            where: { email },
-            data: {
-                interests: JSON.stringify(interests)
-            }
-        });
-
-        res.json({ ...updated, interests: JSON.parse(updated.interests) });
-    } catch (error) {
-        res.status(500).json({ error: 'Failed to update interests' });
-    }
+app.post('/api/user/interests', (_req, res) => {
+    res.status(503).json({ error: 'Profile sync disabled until verified server sessions are implemented.' });
 });
 
 // Get Data for Dropdowns
@@ -98,72 +84,8 @@ app.get('/api/colleges', async (req, res) => {
 });
 
 // Main Predict Logic
-app.post('/api/predict', async (req, res) => {
-    try {
-        const { cutoff, community, branches, district } = req.body;
-
-        let userCutoff = parseFloat(cutoff);
-        if (isNaN(userCutoff)) return res.status(400).json({ error: "Invalid Cutoff" });
-
-        // Build where clause
-        let where = {
-            community: community || "OC",
-            year: 2025 // Defaulting to latest seeded year
-        };
-
-        if (branches && branches.length > 0) {
-            where.branch = {
-                code: { in: branches }
-            };
-        }
-
-        if (district) {
-            where.college = {
-                district: { contains: district } // SQLite distinct logic might differ but let's assume exact or contains
-            };
-        }
-
-        // We want colleges around the user's cutoff. 
-        // Showing colleges where UserCutoff >= CollegeCutoff (Safe)
-        // And slightly above (Ambitious/Reach) e.g. up to +2 marks
-        where.cutoff = {
-            lte: userCutoff + 5 // Show matches up to 5 marks higher (Reach)
-        };
-
-        const predictions = await prisma.communityCutoff.findMany({
-            where,
-            include: {
-                college: true,
-                branch: true
-            },
-            orderBy: {
-                cutoff: 'desc'
-            },
-            take: 100
-        });
-
-        // Add labels
-        const results = predictions.map(p => {
-            let label = 'Safe';
-            const diff = p.cutoff - userCutoff;
-
-            if (diff > 2) label = 'Reach';
-            else if (diff > 0) label = 'Ambitious';
-            else if (diff > -2) label = 'Match';
-            else label = 'Safe';
-
-            return {
-                ...p,
-                label
-            };
-        });
-
-        res.json(results);
-
-    } catch (error) {
-        console.error(error);
-        res.status(500).json({ error: 'Prediction failed' });
-    }
+app.post('/api/predict', (_req, res) => {
+    res.status(503).json({ error: 'Verified counselling dataset not yet available.' });
 });
 
 app.get('/', (req, res) => {

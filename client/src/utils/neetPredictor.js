@@ -36,14 +36,7 @@ export function estimateAirFromScore(score) {
  * Category relaxation multipliers for colleges that only have a General cutoff in reference data.
  * This ensures that SC/ST/OBC students receive realistic qualitative predictions.
  */
-const CATEGORY_MULTIPLIERS = {
-  General: 1.0,
-  EWS: 1.15,
-  OBC: 1.25,
-  SC: 3.2,
-  ST: 4.5,
-  Other: 1.5
-};
+
 
 /**
  * Predicts realistic medical / dental college options based on student NEET inputs.
@@ -80,6 +73,7 @@ export function predictNeetColleges({
 
   // Filter base candidates matching course, gender, quota, and state eligibility
   const eligibleColleges = neetCutoffs.filter(item => {
+    if (item.verified !== true || item.category !== category) return false;
     // Course match
     if (course && course !== "All" && item.course.toUpperCase() !== course.toUpperCase()) {
       return false;
@@ -117,15 +111,10 @@ export function predictNeetColleges({
            c.category.toLowerCase() === category.toLowerCase()
     );
 
-    const ref = exactCategoryMatch || college;
+    if (!exactCategoryMatch) continue;
+    const ref = exactCategoryMatch;
     seenKeys.add(key);
-
-    // Compute effective historical closing rank
-    let effectiveClosingRank = ref.closingRank;
-    if (!exactCategoryMatch && ref.category === "General" && category !== "General") {
-      const mult = CATEGORY_MULTIPLIERS[category] || 1.0;
-      effectiveClosingRank = Math.round(ref.closingRank * mult);
-    }
+    const effectiveClosingRank = ref.closingRank;
 
     // Calculate ratio = studentAir / effectiveClosingRank
     const ratio = studentAir / effectiveClosingRank;
